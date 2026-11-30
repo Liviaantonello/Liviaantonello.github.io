@@ -1,2 +1,511 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#142642"><meta name="description" content="A collection of modelling exercises on machine transients, coordinate transformations and power-system control."><title>Electrical Machine Dynamics &amp; Control | Livia Antonello</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body><a href="#main" class="skip-link">Skip to content</a><nav class="site-nav" aria-label="Main navigation"><div class="container nav-inner"><a class="brand" href="index.html"><span class="brand-symbol">LA</span><span>Livia Antonello</span></a><div class="nav-links"><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="mailto:liviaantonello003@gmail.com">Contact</a><a href="assets/docs/livia-antonello-cv.pdf">CV ↗</a></div></div></nav><main id="main"><header class="detail-hero"><div class="container"><a class="back" href="index.html#projects">← All projects</a><p class="eyebrow">Electrical modelling · University coursework</p><h1>Electrical Machine Dynamics &amp; Control</h1><p class="detail-lede">A collection of modelling exercises on machine transients, coordinate transformations and power-system control.</p><div class="tag-row"><span class="tag">MATLAB / Simulink</span><span class="tag">Clarke–Park</span><span class="tag">Induction machines</span><span class="tag">Synchronous machines</span></div></div></header><div class="container detail-layout"><article class="detail-article"><section class="content-panel"><h2>What this collection covers</h2><p>These academic exercises explore the mathematical modelling and time response of rotating electrical machines and power systems. They include transformations of three-phase variables, equivalent-circuit parameters and simulations of selected transient behaviours.</p><figure><img loading="lazy" src="assets/img/modelling.webp" alt="Power system response plot from a modelling report."><figcaption>Excerpt from the frequency-regulation analysis.</figcaption></figure></section><section class="content-panel"><h2>Topics documented</h2><div class="mini-grid"><div class="mini"><strong>Clarke–Park transformations</strong><span>Mapping three-phase signals into stationary/rotating reference frames.</span></div><div class="mini"><strong>Induction machine transients</strong><span>Starting and braking responses, current peaks and torque dynamics.</span></div><div class="mini"><strong>Synchronous machine models</strong><span>Parameter derivation and comparison of dynamic approximations.</span></div><div class="mini"><strong>Network frequency & voltage</strong><span>Responses of generators and regulators to disturbances.</span></div></div></section><section class="content-panel"><h2>Examples of modelling practice</h2><ul><li>Compared a full synchronous-machine description with reduced-order approximations for dynamic response.</li><li>Studied machine starting and braking under switching and inverter-based strategies.</li><li>Used Clarke/Park coordinates to analyze balanced and unbalanced three-phase quantities.</li><li>Examined the interaction between generators, control inputs and network quantities.</li></ul><div class="notice">I do not present field-oriented control or industrial PID tuning as completed implementations here unless those specific results are documented. The linked reports are the source of the claims on this page.</div></section><section class="content-panel"><h2>Explore related work</h2><ul class="site-link-list"><li><a href="power_systems.html">Power Systems & Network Control →</a></li><li><a href="electrical_lab.html">Experimental Machines Laboratory →</a></li></ul></section></article><aside class="detail-sidebar" aria-label="Project information"><div class="sidebar-panel"><h2>At a glance</h2><dl class="facts"><div><dt>Context</dt><dd>Electrical Engineering coursework</dd></div><div><dt>Mode</dt><dd>Modelling and simulation</dd></div><div><dt>Status</dt><dd>Completed academic exercises</dd></div></dl></div><div class="sidebar-panel"><h2>Project resources</h2><div class="resource-list"><a href="assets/docs/clarke-park.pdf" target="_blank" rel="noopener noreferrer">Clarke–Park analysis ↗</a><a href="assets/docs/induzione-avviamento.pdf" target="_blank" rel="noopener noreferrer">Induction machine starting ↗</a><a href="assets/docs/induzione-frenatura.pdf" target="_blank" rel="noopener noreferrer">Induction machine braking ↗</a><a href="assets/docs/sincrona-parametri.pdf" target="_blank" rel="noopener noreferrer">Synchronous parameters ↗</a><a href="assets/docs/sincrona-regimi.pdf" target="_blank" rel="noopener noreferrer">Synchronous dynamics ↗</a><a href="assets/docs/regolazione-tensione.pdf" target="_blank" rel="noopener noreferrer">Voltage regulation ↗</a><a href="assets/docs/regolazione-frequenza.pdf" target="_blank" rel="noopener noreferrer">Frequency regulation ↗</a></div></div></aside></div></main><footer class="footer"><div class="container footer-inner"><div><strong>Livia Antonello</strong><p>Electrical Engineering · Automation &amp; Control · Politecnico di Milano</p></div><div><a href="mailto:liviaantonello003@gmail.com">Email</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/livia-antonello-8289b5294/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/Liviaantonello" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142642">
+<meta name="description" content="Academic coursework on electrical machine modelling, transient dynamics, power network simulation and voltage and frequency regulation.">
+
+<title>Electrical Machines &amp; Power System Dynamics | Livia Antonello</title>
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="site-nav" aria-label="Main navigation">
+<div class="container nav-inner">
+
+<a class="brand" href="index.html">
+<span class="brand-symbol">LA</span>
+<span>Livia Antonello</span>
+</a>
+
+<div class="nav-links">
+<a href="index.html#projects">Projects</a>
+<a href="index.html#about">About</a>
+<a href="mailto:liviaantonello003@gmail.com">Contact</a>
+<a href="assets/docs/Livia_Antonello_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+</div>
+
+</div>
+</nav>
+
+<main id="main">
+
+<!-- PROJECT HEADER -->
+
+<header class="detail-hero">
+<div class="container">
+
+<a class="back" href="index.html#projects">← All projects</a>
+
+<p class="eyebrow">Electrical Engineering · University coursework</p>
+
+<h1>Electrical Machines &amp; Power System Dynamics</h1>
+
+<p class="detail-lede">
+A collection of academic modelling and simulation exercises covering electrical machines, interconnected power networks, transient dynamics, and voltage and frequency regulation.
+</p>
+
+<div class="tag-row">
+<span class="tag">MATLAB</span>
+<span class="tag">Simulink</span>
+<span class="tag">Electrical machines</span>
+<span class="tag">Power systems</span>
+<span class="tag">Dynamic modelling</span>
+<span class="tag">Control systems</span>
+</div>
+
+</div>
+</header>
+
+<div class="container detail-layout">
+
+<article class="detail-article">
+
+<!-- OVERVIEW -->
+
+<section class="content-panel">
+
+<h2>Overview</h2>
+
+<p>
+This collection of academic coursework was completed during my Bachelor's degree in Electrical Engineering at Politecnico di Milano.
+</p>
+
+<p>
+The activities cover different levels of electrical system modelling, from individual synchronous and induction machines to interconnected power networks. The coursework explores mathematical modelling, coordinate transformations, transient behaviour, model-order reduction, and voltage and frequency regulation.
+</p>
+
+<p>
+The accompanying technical reports document the mathematical models, MATLAB/Simulink simulations and analysis carried out throughout the course.
+</p>
+
+</section>
+
+<!-- SECTION 1 -->
+
+<section class="content-panel">
+
+<p class="eyebrow">01 · Mathematical foundations</p>
+
+<h2>Electrical Machine Modelling</h2>
+
+<p>
+The first part of the coursework focuses on the mathematical representation of three-phase electrical systems and synchronous machines.
+</p>
+
+<div class="mini-grid">
+
+<div class="mini">
+<strong>Clarke–Park transformations</strong>
+<span>
+Representation of three-phase electrical quantities in stationary and rotating reference frames, including balanced and unbalanced conditions.
+</span>
+</div>
+
+<div class="mini">
+<strong>Synchronous machine parameters</strong>
+<span>
+Determination and analysis of electrical machine parameters and equivalent-circuit representations.
+</span>
+</div>
+
+</div>
+
+<h3>Technical reports</h3>
+
+<div class="resource-list">
+
+<a href="assets/docs/clarke-park.pdf" target="_blank" rel="noopener noreferrer">
+Clarke–Park transformations (PDF) ↗
+</a>
+
+<a href="assets/docs/sincrona-parametri.pdf" target="_blank" rel="noopener noreferrer">
+Synchronous machine parameters (PDF) ↗
+</a>
+
+</div>
+
+</section>
+
+<!-- SECTION 2 -->
+
+<section class="content-panel">
+
+<p class="eyebrow">02 · Dynamic system analysis</p>
+
+<h2>Electrical Machine Dynamics</h2>
+
+<p>
+The second part explores the dynamic behaviour of synchronous and induction machines through mathematical models and time-domain simulations.
+</p>
+
+<div class="mini-grid">
+
+<div class="mini">
+<strong>Synchronous machine dynamics</strong>
+<span>
+Comparison of complete and reduced-order machine models, investigating the influence of different dynamic approximations.
+</span>
+</div>
+
+<div class="mini">
+<strong>Induction machine starting</strong>
+<span>
+Analysis of current, torque and speed transients during different starting conditions.
+</span>
+</div>
+
+<div class="mini">
+<strong>Induction machine braking</strong>
+<span>
+Comparison of braking strategies and their effects on electrical and mechanical quantities.
+</span>
+</div>
+
+<div class="mini">
+<strong>Model-order reduction</strong>
+<span>
+Investigation of simplified dynamic representations and their ability to reproduce relevant system behaviour.
+</span>
+</div>
+
+</div>
+
+<h3>Technical reports</h3>
+
+<div class="resource-list">
+
+<a href="assets/docs/sincrona-regimi.pdf" target="_blank" rel="noopener noreferrer">
+Synchronous machine dynamics (PDF) ↗
+</a>
+
+<a href="assets/docs/induzione-avviamento.pdf" target="_blank" rel="noopener noreferrer">
+Induction machine starting (PDF) ↗
+</a>
+
+<a href="assets/docs/induzione-frenatura.pdf" target="_blank" rel="noopener noreferrer">
+Induction machine braking (PDF) ↗
+</a>
+
+</div>
+
+</section>
+
+<!-- SECTION 3 -->
+
+<section class="content-panel">
+
+<p class="eyebrow">03 · Network modelling and control</p>
+
+<h2>Power System Modelling &amp; Control</h2>
+
+<p>
+The final part extends the analysis from individual electrical machines to an interconnected power network, including synchronous generators, electrical loads and a synchronous compensator.
+</p>
+
+<figure>
+<img loading="lazy"
+src="assets/img/power-grid.webp"
+alt="Electrical network model and Simulink blocks from the coursework">
+<figcaption>
+Excerpt from the electrical network modelling report.
+</figcaption>
+</figure>
+
+<div class="steps">
+
+<div class="step">
+<span class="step-n">01</span>
+<div>
+<strong>Electrical network modelling</strong>
+<div>
+Representation of the network through a nodal admittance matrix (Y-bus), relating bus voltages and injected currents.
+</div>
+</div>
+</div>
+
+<div class="step">
+<span class="step-n">02</span>
+<div>
+<strong>Generator and load dynamics</strong>
+<div>
+Simulation of interconnected synchronous generators and the network response to changes in operating conditions.
+</div>
+</div>
+</div>
+
+<div class="step">
+<span class="step-n">03</span>
+<div>
+<strong>Voltage regulation</strong>
+<div>
+Analysis of excitation control, reactive power and the contribution of a synchronous compensator to voltage regulation.
+</div>
+</div>
+</div>
+
+<div class="step">
+<span class="step-n">04</span>
+<div>
+<strong>Frequency regulation</strong>
+<div>
+Investigation of frequency deviations, primary and secondary regulation, and active-power sharing between generators.
+</div>
+</div>
+</div>
+
+</div>
+
+<figure>
+<img loading="lazy"
+src="assets/img/modelling.webp"
+alt="Simulated power system frequency response">
+<figcaption>
+Example of a simulated response from the frequency-regulation coursework.
+</figcaption>
+</figure>
+
+<h3>Technical reports</h3>
+
+<div class="resource-list">
+
+<a href="assets/docs/rete-elettrica.pdf" target="_blank" rel="noopener noreferrer">
+Electrical network modelling (PDF) ↗
+</a>
+
+<a href="assets/docs/regolazione-tensione.pdf" target="_blank" rel="noopener noreferrer">
+Voltage regulation (PDF) ↗
+</a>
+
+<a href="assets/docs/regolazione-frequenza.pdf" target="_blank" rel="noopener noreferrer">
+Frequency regulation (PDF) ↗
+</a>
+
+</div>
+
+</section>
+
+<!-- LEARNING OUTCOMES -->
+
+<section class="content-panel">
+
+<h2>Learning outcomes</h2>
+
+<ul>
+<li>Mathematical modelling of electrical machines and interconnected power systems.</li>
+<li>Analysis of dynamic systems and transient responses.</li>
+<li>Use of coordinate transformations in electrical machine modelling.</li>
+<li>Comparison of complete and reduced-order dynamic models.</li>
+<li>Understanding of voltage and frequency regulation principles.</li>
+<li>MATLAB and Simulink modelling and simulation.</li>
+<li>Technical documentation and interpretation of simulation results.</li>
+</ul>
+
+</section>
+
+<!-- RESEARCH INTERESTS -->
+
+<section class="content-panel">
+
+<h2>Connection to my research interests</h2>
+
+<p>
+This coursework provided a foundation for my interest in the intersection of electrical engineering and automatic control.
+</p>
+
+<p>
+Through my current Master's degree in Automation and Control Engineering, I am interested in further exploring control and automation methods applied to power distribution networks, smart grids and intelligent energy systems.
+</p>
+
+</section>
+
+<!-- RELATED WORK -->
+
+<section class="content-panel">
+
+<h2>Related work</h2>
+
+<ul class="site-link-list">
+
+<li>
+<a href="electrical_lab.html">
+Electrical Machines Laboratory →
+</a>
+</li>
+
+<li>
+<a href="tractor.html">
+Electric Tractor: Modelling &amp; Control →
+</a>
+</li>
+
+<li>
+<a href="powertrain.html">
+Electric Vehicle Powertrain Design →
+</a>
+</li>
+
+</ul>
+
+</section>
+
+</article>
+
+<!-- SIDEBAR -->
+
+<aside class="detail-sidebar" aria-label="Project information">
+
+<div class="sidebar-panel">
+
+<h2>At a glance</h2>
+
+<dl class="facts">
+
+<div>
+<dt>Context</dt>
+<dd>BSc in Electrical Engineering</dd>
+</div>
+
+<div>
+<dt>Institution</dt>
+<dd>Politecnico di Milano</dd>
+</div>
+
+<div>
+<dt>Type</dt>
+<dd>University coursework</dd>
+</div>
+
+<div>
+<dt>Methodology</dt>
+<dd>Mathematical modelling and simulation</dd>
+</div>
+
+<div>
+<dt>Tools</dt>
+<dd>MATLAB / Simulink</dd>
+</div>
+
+<div>
+<dt>Status</dt>
+<dd>Completed academic exercises</dd>
+</div>
+
+<div>
+<dt>Documentation</dt>
+<dd>8 technical reports</dd>
+</div>
+
+</dl>
+
+</div>
+
+<div class="sidebar-panel">
+
+<h2>Project resources</h2>
+
+<p><strong>Electrical Machine Modelling</strong></p>
+
+<div class="resource-list">
+
+<a href="assets/docs/clarke-park.pdf" target="_blank" rel="noopener noreferrer">
+Clarke–Park analysis ↗
+</a>
+
+<a href="assets/docs/sincrona-parametri.pdf" target="_blank" rel="noopener noreferrer">
+Synchronous machine parameters ↗
+</a>
+
+</div>
+
+<p><strong>Electrical Machine Dynamics</strong></p>
+
+<div class="resource-list">
+
+<a href="assets/docs/sincrona-regimi.pdf" target="_blank" rel="noopener noreferrer">
+Synchronous machine dynamics ↗
+</a>
+
+<a href="assets/docs/induzione-avviamento.pdf" target="_blank" rel="noopener noreferrer">
+Induction machine starting ↗
+</a>
+
+<a href="assets/docs/induzione-frenatura.pdf" target="_blank" rel="noopener noreferrer">
+Induction machine braking ↗
+</a>
+
+</div>
+
+<p><strong>Power System Modelling &amp; Control</strong></p>
+
+<div class="resource-list">
+
+<a href="assets/docs/rete-elettrica.pdf" target="_blank" rel="noopener noreferrer">
+Electrical network modelling ↗
+</a>
+
+<a href="assets/docs/regolazione-tensione.pdf" target="_blank" rel="noopener noreferrer">
+Voltage regulation ↗
+</a>
+
+<a href="assets/docs/regolazione-frequenza.pdf" target="_blank" rel="noopener noreferrer">
+Frequency regulation ↗
+</a>
+
+</div>
+
+</div>
+
+</aside>
+
+</div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="container footer-inner">
+
+<div>
+
+<strong>Livia Antonello</strong>
+
+<p>
+Electrical Engineering · Automation &amp; Control · Politecnico di Milano
+</p>
+
+</div>
+
+<div>
+
+<a href="mailto:liviaantonello003@gmail.com">Email</a>
+
+&nbsp;·&nbsp;
+
+<a href="https://www.linkedin.com/in/livia-antonello-8289b5294/" target="_blank" rel="noopener noreferrer">
+LinkedIn
+</a>
+
+&nbsp;·&nbsp;
+
+<a href="https://github.com/Liviaantonello" target="_blank" rel="noopener noreferrer">
+GitHub
+</a>
+
+</div>
+
+</div>
+
+</footer>
+
+</body>
+</html>
