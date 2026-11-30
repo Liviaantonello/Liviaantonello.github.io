@@ -1,2 +1,404 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#142642"><meta name="description" content="Camera-based panel localization, RGB-D sensing and robotic arm pre-approach in a ROS 2 / Gazebo simulation."><title>RoverTech — Manipulation &amp; Perception | Livia Antonello</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body><a href="#main" class="skip-link">Skip to content</a><nav class="site-nav" aria-label="Main navigation"><div class="container nav-inner"><a class="brand" href="index.html"><span class="brand-symbol">LA</span><span>Livia Antonello</span></a><div class="nav-links"><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="mailto:liviaantonello003@gmail.com">Contact</a><a href="assets/docs/livia-antonello-cv.pdf">CV ↗</a></div></div></nav><main id="main"><header class="detail-hero"><div class="container"><a class="back" href="index.html#projects">← All projects</a><p class="eyebrow">Robotics · Extracurricular · Ongoing</p><h1>RoverTech — Manipulation &amp; Perception</h1><p class="detail-lede">Camera-based panel localization, RGB-D sensing and robotic arm pre-approach in a ROS 2 / Gazebo simulation.</p><div class="tag-row"><span class="tag">ROS 2 Jazzy</span><span class="tag">Gazebo Harmonic</span><span class="tag">MoveIt 2</span><span class="tag">OpenCV / ArUco</span><span class="tag">Python / C++</span></div></div></header><div class="container detail-layout"><article class="detail-article"><section class="content-panel"><h2>Project &amp; my role</h2><p><strong>RoverTech</strong> is an extracurricular PoliSpace student project preparing for the European Rover Challenge. I work on arm manipulation and camera-based interaction with a maintenance panel in the Gazebo simulation.</p><p>My contribution includes integrating an Orbbec Gemini 305 RGB-D camera, configuring the simulated panel markers, implementing ArUco-based pose estimation, and connecting perception to the manipulator approach workflow.</p></section><section class="content-panel"><h2>Perception-to-motion pipeline</h2><div class="diagram-row"><div class="diagram-box">RGB-D camera</div><span class="diagram-arrow">→</span><div class="diagram-box">ArUco detection</div><span class="diagram-arrow">→</span><div class="diagram-box">solvePnP + TF2</div><span class="diagram-arrow">→</span><div class="diagram-box">Target localization</div><span class="diagram-arrow">→</span><div class="diagram-box">MoveIt 2 planning</div></div><ul><li><strong>Panel search:</strong> an initial demonstration tests a sequence of predefined observation poses and triggers marker detection.</li><li><strong>Pose estimation:</strong> marker correspondences and camera intrinsics support 3D panel pose estimation using <code>solvePnP</code>.</li><li><strong>RGB-D interaction:</strong> known panel geometry and depth information help localize individual controls.</li><li><strong>Manipulator motion:</strong> planning a collision-aware pre-approach toward the main switch using MoveIt 2.</li></ul></section><section class="content-panel"><h2>Gazebo demo</h2><p>Recorded simulation of the panel interaction pipeline. This is <strong>simulation footage</strong>, not footage of the physical rover.</p><figure><video controls playsinline preload="metadata" poster="assets/img/rover-poster.jpg"><source src="assets/video/rover-demo.mp4" type="video/mp4">Your browser does not support video playback. <a href="assets/video/rover-demo.mp4">Open video</a>.</video><figcaption>ROS 2 / Gazebo demonstration, November 2026.</figcaption></figure><p><a href="assets/video/rover-demo.mp4" download>Download simulation video (MP4)</a></p></section><section class="content-panel"><h2>Status &amp; scope</h2><div class="notice"><strong>Ongoing.</strong> Panel perception and a simulated pre-approach workflow have been developed. Reliable final switch contact and complete task execution are still being refined; they are not presented here as completed milestones.</div><p>Team code is not publicly shared here. The page documents my contribution at a high level without publishing internal PoliSpace source packages.</p></section><section class="content-panel"><h2>Explore related work</h2><ul class="site-link-list"><li><a href="estun.html">ESTUN Industrial Robotics →</a></li><li><a href="acav.html">Autonomous Vehicle Learning →</a></li></ul></section></article><aside class="detail-sidebar" aria-label="Project information"><div class="sidebar-panel"><h2>At a glance</h2><dl class="facts"><div><dt>Team</dt><dd>PoliSpace · RoverTech</dd></div><div><dt>Period</dt><dd>2026–present</dd></div><div><dt>Environment</dt><dd>Gazebo simulation</dd></div><div><dt>Status</dt><dd>Active development</dd></div></dl></div><div class="sidebar-panel"><h2>Project resources</h2><div class="resource-list"><a href="assets/video/rover-demo.mp4" target="_blank" rel="noopener noreferrer">Watch rover demo (MP4) ↗</a></div></div></aside></div></main><footer class="footer"><div class="container footer-inner"><div><strong>Livia Antonello</strong><p>Electrical Engineering · Automation &amp; Control · Politecnico di Milano</p></div><div><a href="mailto:liviaantonello003@gmail.com">Email</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/livia-antonello-8289b5294/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/Liviaantonello" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142642">
+<meta name="description" content="Marker-based panel localisation, local RGB-D perception and autonomous robotic manipulation in a ROS 2 and Gazebo environment.">
+
+<title>RoverTech — Manipulation &amp; Perception | Livia Antonello</title>
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="site-nav" aria-label="Main navigation">
+<div class="container nav-inner">
+
+<a class="brand" href="index.html">
+<span class="brand-symbol">LA</span>
+<span>Livia Antonello</span>
+</a>
+
+<div class="nav-links">
+<a href="index.html#projects">Projects</a>
+<a href="index.html#about">About</a>
+<a href="mailto:liviaantonello003@gmail.com">Contact</a>
+<a href="assets/docs/Livia_Antonello_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+</div>
+
+</div>
+</nav>
+
+<main id="main">
+
+<!-- PROJECT HEADER -->
+
+<header class="detail-hero">
+<div class="container">
+
+<a class="back" href="index.html#projects">← All projects</a>
+
+<p class="eyebrow">Robotics · Extracurricular · Ongoing</p>
+
+<h1>RoverTech — Manipulation &amp; Perception</h1>
+
+<p class="detail-lede">
+Development of a perception-to-motion pipeline for autonomous robotic panel interaction, combining marker-based global localisation, local RGB-D perception and manipulator motion planning.
+</p>
+
+<div class="tag-row">
+<span class="tag">ROS 2 Jazzy</span>
+<span class="tag">Gazebo Harmonic</span>
+<span class="tag">MoveIt 2</span>
+<span class="tag">OpenCV / ArUco</span>
+<span class="tag">RGB-D Perception</span>
+<span class="tag">Python / C++</span>
+</div>
+
+</div>
+</header>
+
+<div class="container detail-layout">
+
+<article class="detail-article">
+
+<!-- PROJECT AND PERSONAL CONTRIBUTION -->
+
+<section class="content-panel">
+
+<h2>Project &amp; my role</h2>
+
+<p>
+<strong>RoverTech</strong> is an extracurricular engineering project developed by PoliSpace, a multidisciplinary student team at Politecnico di Milano preparing for the European Rover Challenge (ERC).
+</p>
+
+<p>
+My work focuses on robotic manipulation and camera-based autonomous interaction with a maintenance panel, integrating perception, spatial localisation and motion planning within a ROS 2 and Gazebo simulation environment.
+</p>
+
+<p>
+My contribution includes integrating an Orbbec Gemini 305 RGB-D camera, implementing ArUco-based panel pose estimation, managing coordinate transformations and developing the perception-to-motion workflow required for interaction with individual panel controls.
+</p>
+
+</section>
+
+<!-- PERCEPTION TO MOTION -->
+
+<section class="content-panel">
+
+<h2>Perception-to-motion pipeline</h2>
+
+<p>
+The pipeline is divided into two complementary stages: global panel localisation using fiducial markers, followed by local RGB-D perception for individual target identification and manipulation.
+</p>
+
+<!-- PHASE 1 -->
+
+<p class="eyebrow">Phase 01 · Global perception</p>
+
+<h3>Panel localisation &amp; initial approach</h3>
+
+<div class="diagram-row">
+
+<div class="diagram-box">RGB-D camera</div>
+
+<span class="diagram-arrow">→</span>
+
+<div class="diagram-box">ArUco detection</div>
+
+<span class="diagram-arrow">→</span>
+
+<div class="diagram-box">solvePnP + TF2</div>
+
+<span class="diagram-arrow">→</span>
+
+<div class="diagram-box">3D panel pose</div>
+
+<span class="diagram-arrow">→</span>
+
+<div class="diagram-box">Initial approach</div>
+
+</div>
+
+<ul>
+
+<li>
+<strong>Panel search:</strong> a sequence of predefined observation poses enables initial panel detection and acquisition of ArUco markers.
+</li>
+
+<li>
+<strong>Global pose estimation:</strong> marker correspondences and camera intrinsics are used to estimate the 3D panel pose through OpenCV's <code>solvePnP</code>.
+</li>
+
+<li>
+<strong>Coordinate transformations:</strong> TF2 is used to express the estimated panel pose in the robot reference frame.
+</li>
+
+<li>
+<strong>Initial approach:</strong> the estimated panel pose provides a geometric reference for positioning the manipulator near the interaction area.
+</li>
+
+</ul>
+
+<!-- PHASE 2 -->
+
+<p class="eyebrow" style="margin-top:2rem;">
+Phase 02 · Local perception
+</p>
+
+<h3>Lever localisation &amp; robotic manipulation</h3>
+
+<div class="diagram-row">
+
+<div class="diagram-box">RGB-D acquisition</div>
+
+<span class="diagram-arrow">→</span>
+
+<div class="diagram-box">Lever detection</div>
+
+<span class="diagram-arrow">→</span>
+
+<div class="diagram-box">3D target localisation</div>
+
+<span class="diagram-arrow">→</span>
+
+<div class="diagram-box">MoveIt 2 planning</div>
+
+<span class="diagram-arrow">→</span>
+
+<div class="diagram-box">Fine approach &amp; interaction</div>
+
+</div>
+
+<p>
+Following initial panel localisation, the pipeline transitions from marker-based perception to local RGB-D perception. Individual levers are identified and localised using visual and depth information, rather than relying on ArUco markers for each manipulation target.
+</p>
+
+<ul>
+
+<li>
+<strong>Local RGB-D perception:</strong> RGB images and depth measurements are used to distinguish individual levers and estimate their spatial positions.
+</li>
+
+<li>
+<strong>Target localisation:</strong> local perception provides the geometric information required to identify the manipulation target.
+</li>
+
+<li>
+<strong>Manipulator motion:</strong> MoveIt 2 supports collision-aware motion planning towards the selected target.
+</li>
+
+<li>
+<strong>Fine approach:</strong> strategies for accurate end-effector positioning and reliable interaction with individual panel controls are under development.
+</li>
+
+</ul>
+
+<div class="notice">
+<strong>Development status:</strong> global panel localisation and simulated pre-approach have been developed. Local lever perception and fine manipulation are part of the ongoing development of the complete interaction pipeline.
+</div>
+
+</section>
+
+<!-- SIMULATION DEMONSTRATION -->
+
+<section class="content-panel">
+
+<h2>Gazebo demo</h2>
+
+<p>
+Recorded simulation demonstrating the initial panel localisation and manipulator pre-approach stages of the perception-to-motion pipeline.
+</p>
+
+<figure>
+
+<video controls playsinline preload="metadata" poster="assets/img/rover-poster.jpg">
+
+<source src="assets/video/rover-demo.mp4" type="video/mp4">
+
+Your browser does not support video playback.
+
+<a href="assets/video/rover-demo.mp4">Open video</a>.
+
+</video>
+
+<figcaption>
+Initial perception and motion planning demonstration in ROS 2 and Gazebo, November 2026.
+</figcaption>
+
+</figure>
+
+<p>
+<a href="assets/video/rover-demo.mp4" download>
+Download simulation video (MP4)
+</a>
+</p>
+
+</section>
+
+<!-- PROJECT STATUS -->
+
+<section class="content-panel">
+
+<h2>Status &amp; scope</h2>
+
+<div class="notice">
+
+<strong>Ongoing.</strong>
+
+Current work focuses on local RGB-D target perception, accurate end-effector positioning and reliable manipulation of individual panel controls.
+
+</div>
+
+<p>
+Development and testing are currently conducted in simulation. The integration of the complete interaction pipeline remains an ongoing activity.
+</p>
+
+<p>
+This page documents my contribution without publishing internal PoliSpace source packages.
+</p>
+
+</section>
+
+<!-- RELATED PROJECTS -->
+
+<section class="content-panel">
+
+<h2>Explore related work</h2>
+
+<ul class="site-link-list">
+
+<li>
+<a href="estun.html">ESTUN Industrial Robotics →</a>
+</li>
+
+<li>
+<a href="acav.html">Autonomous Vehicle Learning →</a>
+</li>
+
+</ul>
+
+</section>
+
+</article>
+
+<!-- SIDEBAR -->
+
+<aside class="detail-sidebar" aria-label="Project information">
+
+<div class="sidebar-panel">
+
+<h2>At a glance</h2>
+
+<dl class="facts">
+
+<div>
+<dt>Team</dt>
+<dd>PoliSpace · RoverTech</dd>
+</div>
+
+<div>
+<dt>Competition</dt>
+<dd>European Rover Challenge</dd>
+</div>
+
+<div>
+<dt>Period</dt>
+<dd>2026–present</dd>
+</div>
+
+<div>
+<dt>Type</dt>
+<dd>Extracurricular engineering project</dd>
+</div>
+
+<div>
+<dt>Technical focus</dt>
+<dd>Robotic manipulation &amp; perception</dd>
+</div>
+
+<div>
+<dt>Environment</dt>
+<dd>ROS 2 / Gazebo simulation</dd>
+</div>
+
+<div>
+<dt>Camera</dt>
+<dd>Orbbec Gemini 305 RGB-D</dd>
+</div>
+
+<div>
+<dt>Status</dt>
+<dd>Active development</dd>
+</div>
+
+</dl>
+
+</div>
+
+<div class="sidebar-panel">
+
+<h2>Project resources</h2>
+
+<div class="resource-list">
+
+<a href="assets/video/rover-demo.mp4" target="_blank" rel="noopener noreferrer">
+Watch rover demo (MP4) ↗
+</a>
+
+</div>
+
+</div>
+
+</aside>
+
+</div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="container footer-inner">
+
+<div>
+
+<strong>Livia Antonello</strong>
+
+<p>
+Electrical Engineering · Automation &amp; Control · Politecnico di Milano
+</p>
+
+</div>
+
+<div>
+
+<a href="mailto:liviaantonello003@gmail.com">Email</a>
+
+&nbsp;·&nbsp;
+
+<a href="https://www.linkedin.com/in/livia-antonello-8289b5294/" target="_blank" rel="noopener noreferrer">
+LinkedIn
+</a>
+
+&nbsp;·&nbsp;
+
+<a href="https://github.com/Liviaantonello" target="_blank" rel="noopener noreferrer">
+GitHub
+</a>
+
+</div>
+
+</div>
+
+</footer>
+
+</body>
+</html>
